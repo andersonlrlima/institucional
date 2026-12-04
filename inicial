@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Ajuda | Lucro Mega</title>
+<meta name="description" content="Guias e respostas sobre integrações, produtos, custos, vendas e lucro real no Lucro Mega. Suporte em até um dia útil.">
+<style>
+:root{
+  --navy:#0F172A;--navy2:#1E293B;--purple:#6D28D9;--purple-l:#8B5CF6;
+  --green:#10B981;--bg:#F8FAFC;--line:#E2E8F0;--ink:#0F172A;--muted:#475569;--r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--purple);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--purple-l);outline-offset:2px}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:200;
+  box-shadow:0 6px 18px rgba(15,23,42,.2)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.09em;font-size:15px;color:var(--navy)}
+.brand:hover{text-decoration:none}
+.brand svg{flex:0 0 auto}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.top nav a{color:var(--muted);font-size:14.5px;font-weight:500}
+.top nav a[aria-current="page"]{color:var(--navy);font-weight:700}
+.btn{display:inline-block;background:var(--purple);color:#fff!important;padding:9px 18px;border-radius:8px;
+  font-weight:600;font-size:14.5px;text-decoration:none!important;transition:background .15s}
+.btn:hover{background:var(--purple-l)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#241a4d 55%,var(--purple) 130%);color:#fff;padding:56px 20px 64px}
+.hero-in{max-width:820px;margin:0 auto;text-align:center}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,4.4vw,42px);line-height:1.15;letter-spacing:-.02em}
+.hero p{margin:0 auto 26px;max-width:620px;color:#CBD5E1;font-size:17px}
+.search{position:relative;max-width:560px;margin:0 auto}
+.search input{width:100%;padding:16px 18px 16px 50px;border:0;border-radius:12px;font-size:16px;
+  color:var(--ink);background:#fff;box-shadow:0 10px 30px rgba(2,6,23,.28)}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#94A3B8}
+.hint{margin:16px auto 0;max-width:600px;font-size:13.5px;color:#94A3B8}
+.hint a{color:#fff;text-decoration:underline}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:36px 20px 72px;
+  display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;align-items:start}
+.toc{position:sticky;top:88px}
+.toc h2{margin:0 0 12px;font-size:11.5px;text-transform:uppercase;letter-spacing:.11em;color:#94A3B8}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:8px;
+  color:var(--muted);font-size:14.5px;font-weight:500;border-left:2px solid transparent}
+.toc a:hover{background:#fff;color:var(--navy);text-decoration:none}
+.toc a.active{background:#fff;color:var(--navy);font-weight:700;border-left-color:var(--purple);
+  box-shadow:0 1px 3px rgba(15,23,42,.07)}
+.toc .ico{flex:0 0 18px;color:var(--purple)}
+.toc .n{margin-left:auto;font-size:11.5px;color:#94A3B8;font-weight:600;
+  background:#EEF2F6;border-radius:20px;padding:1px 7px}
+
+/* conteudo */
+.content{min-width:0}
+.cat{margin:0 0 40px;scroll-margin-top:90px}
+.cat h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.cat .sub{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.faq button{width:100%;display:flex;align-items:flex-start;gap:14px;text-align:left;
+  padding:16px 18px;background:none;border:0;cursor:pointer;font:inherit;font-weight:600;
+  font-size:15.5px;color:var(--navy);line-height:1.5}
+.faq button:hover{background:#FCFDFE}
+.faq .chev{margin-left:auto;flex:0 0 18px;color:#94A3B8;transition:transform .2s;margin-top:2px}
+.faq button[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--purple)}
+.panel{display:none;padding:0 18px 18px 18px;color:var(--muted);font-size:15px}
+.panel.open{display:block}
+.panel p{margin:0}
+.panel p+p{margin-top:10px}
+mark{background:#FEF08A;color:inherit;border-radius:3px;padding:0 2px}
+
+/* sem resultado */
+.empty{display:none;background:#fff;border:1px dashed var(--line);border-radius:var(--r);
+  padding:34px 24px;text-align:center}
+.empty.show{display:block}
+.empty h3{margin:0 0 6px;font-size:17px}
+.empty p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* contato */
+.contact{background:var(--navy);color:#fff;border-radius:14px;padding:34px;margin-top:36px}
+.contact h2{margin:0 0 6px;font-size:21px}
+.contact>p{margin:0 0 22px;color:#CBD5E1;font-size:15px}
+.ccards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ccard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r);padding:16px}
+.ccard .ico{color:var(--green);margin-bottom:8px}
+.ccard h3{margin:0 0 4px;font-size:14px;letter-spacing:.02em}
+.ccard a{color:#fff;font-size:13.5px;word-break:break-all;text-decoration:underline}
+
+/* rodape */
+footer{background:#fff;border-top:1px solid var(--line);padding:34px 20px 26px}
+.fin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.fin .brand{font-size:14px}
+.fin .legal{color:#94A3B8;font-size:13px;margin-left:auto}
+.flinks{max-width:1180px;margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+.copy{max-width:1180px;margin:16px auto 0;color:#94A3B8;font-size:12.5px}
+
+.totop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--purple);color:#fff;cursor:pointer;display:none;place-items:center;
+  box-shadow:0 8px 22px rgba(109,40,217,.4);z-index:60}
+.totop.show{display:grid}
+.totop:hover{background:var(--purple-l)}
+
+@media(max-width:980px){
+  .wrap{grid-template-columns:1fr;gap:24px;padding-top:26px}
+  .toc{position:static;top:auto}
+  .toc ul{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px}
+  .toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:8px}
+  .toc a.active{border-left:0;border-bottom-color:var(--purple)}
+  .toc .n{display:none}
+  .ccards{grid-template-columns:1fr}
+  .top nav a:not(.btn){display:none}
+  .contact{padding:26px 20px}
+}
+@media(max-width:560px){
+  .hero{padding:40px 16px 48px}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://www.lucromega.com.br/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 20h18" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M6 20V13M11 20V9M16 20V5" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>LUCRO MEGA</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#primeiros-passos">Funcionalidades</a>
+      <a href="#integracoes">Como funciona</a>
+      <a href="#conteudo" aria-current="page">Ajuda</a>
+      <a href="https://www.lucromega.com.br/politica-de-privacidade">Privacidade</a>
+      <a class="btn" href="https://app.lucromega.com.br">Entrar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1>Central de Ajuda</h1>
+    <p>Guias, respostas e suporte para quem usa o Lucro Mega para acompanhar vendas, custos e lucro real nos marketplaces.</p>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="q" type="search" placeholder="Busque por uma dúvida, por exemplo: custo do produto"
+             aria-label="Buscar na Central de Ajuda" autocomplete="off">
+    </div>
+    <p class="hint">Precisa de ajuda agora? Escreva para
+      <a href="mailto:suporte@lucromega.com.br">suporte@lucromega.com.br</a>. Respondemos em até um dia útil.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <aside class="toc" aria-label="Categorias da ajuda">
+    <h2>Categorias</h2>
+    <ul id="toc-list">
+      <li><a href="#primeiros-passos">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Primeiros passos<span class="n"></span></a></li>
+      <li><a href="#integracoes">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="12" r="3" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M10 12h4" stroke="currentColor" stroke-width="2"/></svg>
+        Integrações e conexão<span class="n"></span></a></li>
+      <li><a href="#produtos">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M9 7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Produtos e custos<span class="n"></span></a></li>
+      <li><a href="#vendas">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h2l2 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="19" r="1.7" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="19" r="1.7" stroke="currentColor" stroke-width="2"/></svg>
+        Vendas e pedidos<span class="n"></span></a></li>
+      <li><a href="#financeiro">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="6" y="12" width="3" height="6" fill="currentColor"/><rect x="11" y="8" width="3" height="10" fill="currentColor"/><rect x="16" y="4" width="3" height="14" fill="currentColor"/></svg>
+        Financeiro e lucro<span class="n"></span></a></li>
+      <li><a href="#seguranca">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Segurança, privacidade e suporte<span class="n"></span></a></li>
+    </ul>
+  </aside>
+
+  <div class="content" id="conteudo">
+
+    <section class="cat" id="primeiros-passos">
+      <h2>Primeiros passos</h2>
+      <p class="sub">O que a plataforma faz e como começar.</p>
+
+      <div class="faq"><button aria-expanded="true" aria-controls="p1-1"><span>O que é o Lucro Mega?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel open" id="p1-1" role="region"><p>É uma plataforma de gestão financeira para vendedores de marketplace. O Lucro Mega reúne os pedidos, produtos, comissões, frete, impostos e custos das suas lojas em um único painel e mostra quanto você realmente lucra em cada venda, e não apenas quanto faturou.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p1-2"><span>Quais marketplaces são suportados?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p1-2" role="region"><p>TikTok Shop, Mercado Livre e as demais lojas disponíveis na tela de Integrações. Cada loja é conectada de forma independente, e você pode ter várias lojas ao mesmo tempo.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p1-3"><span>Como começo a usar?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p1-3" role="region"><p>Três passos. Primeiro, conecte sua loja em Integrações. Depois, cadastre o custo unitário dos seus produtos em Produtos. Por último, acompanhe o lucro em Início e Vendas. Sem o custo cadastrado, o sistema consegue mostrar faturamento e taxas, mas não consegue calcular o lucro real.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p1-4"><span>O Lucro Mega altera meus anúncios, preços ou pedidos?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p1-4" role="region"><p>Não. A aplicação faz leitura dos dados autorizados e apresenta os cálculos. Ela não publica anúncios, não altera preço, não cria pedidos e não despacha nada na sua loja.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p1-5"><span>Preciso instalar algo para usar?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p1-5" role="region"><p>Não. O Lucro Mega roda no navegador. Basta acessar app.lucromega.com.br e entrar com sua conta. Recomendamos as versões atuais do Chrome, Edge, Firefox ou Safari.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p1-6"><span>Consigo usar no celular?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p1-6" role="region"><p>Sim. A plataforma é responsiva e funciona em navegadores de celular e tablet. Para tarefas de cadastro em lote, o computador continua sendo mais confortável.</p></div></div>
+    </section>
+
+    <section class="cat" id="integracoes">
+      <h2>Integrações e conexão</h2>
+      <p class="sub">Como conectar, revogar e resolver falhas de sincronização.</p>
+
+      <div class="faq"><button aria-expanded="true" aria-controls="p2-1"><span>Como conecto minha loja do TikTok Shop?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel open" id="p2-1" role="region"><p>No menu, abra Integrações, escolha TikTok Shop e clique em Conectar. Você será levado à tela de autorização oficial do TikTok Shop, onde aprova o acesso. Ao voltar para o Lucro Mega, a conexão aparece como ativa e a primeira sincronização começa automaticamente.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p2-2"><span>Vocês pedem minha senha da loja?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p2-2" role="region"><p>Nunca. A conexão é feita pela autorização oficial do marketplace (OAuth). Você aprova o acesso dentro do próprio TikTok Shop, e nós nunca vemos nem armazenamos sua senha.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p2-3"><span>O que exatamente vocês acessam?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p2-3" role="region"><p>Apenas os dados necessários para os cálculos: informações de pedidos, de produtos e de repasses e comissões. Nada além disso.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p2-4"><span>Como revogo o acesso?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p2-4" role="region"><p>Você pode revogar de duas formas. Em Integrações, clique em Desconectar na loja correspondente. Ou revogue a autorização diretamente na sua conta do TikTok Shop. Em ambos os casos, a sincronização para imediatamente e as credenciais de acesso são excluídas em até 24 horas.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p2-5"><span>Conectei a loja mas os dados não aparecem. O que fazer?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p2-5" role="region"><p>Verifique em Integrações se o status está ativo. A primeira sincronização pode levar alguns minutos, dependendo do volume de pedidos. Se o status estiver ativo e nenhum dado aparecer após uma hora, escreva para o suporte informando o nome da loja.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p2-6"><span>Posso conectar lojas de marketplaces diferentes na mesma conta?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p2-6" role="region"><p>Sim. O seletor de loja, presente em todas as telas, permite ver uma loja específica ou todas juntas. A opção Todas Lojas consolida os números.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p2-7"><span>O que acontece se a autorização expirar?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p2-7" role="region"><p>Quando o marketplace invalida a autorização, a conexão aparece como desconectada em Integrações e a sincronização para. Basta clicar em Conectar novamente e aprovar o acesso para retomar.</p></div></div>
+    </section>
+
+    <section class="cat" id="produtos">
+      <h2>Produtos e custos</h2>
+      <p class="sub">O cadastro que faz o lucro existir.</p>
+
+      <div class="faq"><button aria-expanded="true" aria-controls="p3-1"><span>Por que preciso cadastrar o custo unitário?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel open" id="p3-1" role="region"><p>Porque o lucro real só existe quando você sabe quanto pagou pelo produto. Comissão, frete e imposto o marketplace informa. O custo é informação sua, e sem ele o sistema não consegue calcular margem.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p3-2"><span>Como cadastro o custo de um produto?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p3-2" role="region"><p>Abra Produtos, informe o nome do produto e o custo unitário no formulário superior e confirme. Na lista, você também pode editar o custo diretamente na coluna Custo unitário e salvar.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p3-3"><span>O que significa 8 anúncios vinculados ao lado de um produto?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p3-3" role="region"><p>Significa que o sistema encontrou oito anúncios com o mesmo SKU e os agrupou em um único produto. Assim você vê a quantidade vendida somada de todos eles, em vez de analisar anúncio por anúncio.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p3-4"><span>E se meus anúncios não tiverem SKU?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p3-4" role="region"><p>O agrupamento por SKU é o mais confiável. Para anúncios sem SKU, o sistema usa o nome do produto. Por isso recomendamos preencher SKU sempre que possível, especialmente se você vende o mesmo item em vários marketplaces.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p3-5"><span>O painel mostra produtos sem custo cadastrado?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p3-5" role="region"><p>Sim. No topo da tela de Produtos há dois indicadores, Com custo cadastrado e Sem custo cadastrado. A lista também destaca os itens que ainda estão com custo zerado, para você completar.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p3-6"><span>Preciso cadastrar custo de todos os produtos de uma vez?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p3-6" role="region"><p>Não é obrigatório. O ideal é começar pelos produtos de maior giro, que distorcem mais o resultado quando estão sem custo. Os demais você completa aos poucos, e o indicador mostra o progresso.</p></div></div>
+    </section>
+
+    <section class="cat" id="vendas">
+      <h2>Vendas e pedidos</h2>
+      <p class="sub">O que cada número da tela de Vendas significa.</p>
+
+      <div class="faq"><button aria-expanded="true" aria-controls="p4-1"><span>O que a tela de Vendas mostra?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel open" id="p4-1" role="region"><p>Os indicadores do período selecionado, como valor total, lucro líquido, margem líquida, número de vendas, comissão total, frete total, imposto total e vendas canceladas, além da lista de pedidos com produto, SKU, quantidade, preço unitário, total, comissão e frete de cada um.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p4-2"><span>Como encontro um pedido específico?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p4-2" role="region"><p>Use o campo de busca da tela de Vendas. É possível buscar por número do pedido, por nome do produto ou por SKU. A tabela retorna apenas os pedidos que correspondem ao termo.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p4-3"><span>Como filtro por loja ou por período?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p4-3" role="region"><p>O seletor Loja no topo da tela alterna entre uma loja específica e Todas Lojas. Ao lado, os botões Hoje, Ontem, 7 dias, Este mês e Período específico definem a janela de tempo dos indicadores e da lista.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p4-4"><span>Vendas canceladas entram no cálculo do lucro?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p4-4" role="region"><p>Não como receita. O valor cancelado aparece separado, em Vendas canceladas e Total cancelado, para não inflar o faturamento nem o lucro.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p4-5"><span>Por que o lucro líquido é estimado?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p4-5" role="region"><p>Porque depende de informações que podem mudar depois da venda, como custo do produto e taxas de frete. O valor é recalculado conforme os dados são atualizados. Por isso manter os custos corretos é o que deixa a estimativa próxima do resultado real.</p></div></div>
+    </section>
+
+    <section class="cat" id="financeiro">
+      <h2>Financeiro e lucro</h2>
+      <p class="sub">Como o cálculo é feito e o que esperar dos valores.</p>
+
+      <div class="faq"><button aria-expanded="true" aria-controls="p5-1"><span>Como o lucro líquido é calculado?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel open" id="p5-1" role="region"><p>O sistema parte do valor da venda e desconta comissão do marketplace, frete, imposto e custo do produto. O que sobra é o lucro líquido do período. A margem líquida é esse valor dividido pelo faturamento.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p5-2"><span>O que é o Perf. Anúncios?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p5-2" role="region"><p>É o desempenho por anúncio, que mostra como cada anúncio individual contribui para as vendas e para o resultado, incluindo anúncios que foram agrupados em um mesmo produto.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p5-3"><span>Para que servem Relações, Comparativos, Despesas e Resultados?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p5-3" role="region"><p>Relações mostra como os dados se conectam entre anúncios, produtos e pedidos. Comparativos confronta períodos, lojas ou marketplaces. Despesas registra custos que não vêm do marketplace. Resultados consolida o desempenho financeiro em relatórios.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p5-4"><span>Consigo ver o resultado por marketplace?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p5-4" role="region"><p>Sim. Usando o seletor de loja em conjunto com os Comparativos, você consegue confrontar o desempenho de marketplaces diferentes e identificar onde o lucro é maior.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p5-5"><span>Os valores batem com o repasse do marketplace?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p5-5" role="region"><p>O lucro calculado é uma estimativa gerencial, baseada nas taxas informadas e no custo que você cadastrou. O valor líquido efetivamente depositado pode variar por antecipação, estornos, ajustes e descontos aplicados pelo marketplace. Use o relatório como ferramenta de decisão e o extrato do marketplace como referência contábil.</p></div></div>
+    </section>
+
+    <section class="cat" id="seguranca">
+      <h2>Segurança, privacidade e suporte</h2>
+      <p class="sub">Onde seus dados ficam, quem pode acessar e como falar com a gente.</p>
+
+      <div class="faq"><button aria-expanded="true" aria-controls="p6-1"><span>Meus dados ficam seguros?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel open" id="p6-1" role="region"><p>Sim. Todo o tráfego é criptografado com TLS 1.2 ou superior, os dados armazenados são criptografados com AES-256, o acesso é restrito por função com autenticação multifator e as ações administrativas são registradas em log de auditoria.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p6-2"><span>Onde meus dados ficam armazenados?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p6-2" role="region"><p>Em servidores da Amazon Web Services na região de São Paulo, no Brasil. Não há armazenamento fora do país.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p6-3"><span>Vocês vendem ou compartilham meus dados?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p6-3" role="region"><p>Não. Não vendemos, alugamos nem cedemos dados a terceiros. O único provedor externo que processa dados em nosso nome é a infraestrutura de nuvem que hospeda a plataforma.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p6-4"><span>Meus dados são usados para treinar inteligência artificial?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p6-4" role="region"><p>Não. Nenhum dado de marketplace é usado para treinar modelos.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p6-5"><span>Como excluo minha conta e meus dados?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p6-5" role="region"><p>Solicite por e-mail ao suporte ou ao nosso encarregado de proteção de dados. Os dados são excluídos em até 30 dias após o encerramento, respeitadas as obrigações legais de retenção, como registros fiscais e contábeis.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p6-6"><span>Quem é o encarregado de proteção de dados?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p6-6" role="region"><p>Gustavo Ribeiro, que pode ser contatado em dpo@lucromega.com.br.</p></div></div>
+
+      <div class="faq"><button aria-expanded="false" aria-controls="p6-7"><span>Vocês oferecem suporte? Como reporto um erro nos valores?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="panel" id="p6-7" role="region"><p>Sim. Escreva para suporte@lucromega.com.br com o nome da loja, a tela onde ocorreu o problema e, se possível, uma captura de tela. Respondemos em até um dia útil. Para erros de valores, envie o número do pedido ou o SKU, o valor que aparece no Lucro Mega e o valor que aparece no marketplace, e conseguimos rastrear se a diferença vem de sincronização, de taxa não considerada ou de custo cadastrado incorretamente.</p></div></div>
+    </section>
+
+    <div class="empty" id="empty">
+      <h3>Nenhum resultado para a sua busca</h3>
+      <p>Não encontramos uma resposta para esse termo. Tente outra palavra ou escreva para
+        <a href="mailto:suporte@lucromega.com.br">suporte@lucromega.com.br</a>.</p>
+    </div>
+
+    <div class="contact">
+      <h2>Ainda precisa de ajuda?</h2>
+      <p>Nosso time responde em até um dia útil.</p>
+      <div class="ccards">
+        <div class="ccard">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Suporte</h3>
+          <a href="mailto:suporte@lucromega.com.br">suporte@lucromega.com.br</a>
+        </div>
+        <div class="ccard">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h3>Privacidade</h3>
+          <a href="mailto:dpo@lucromega.com.br">dpo@lucromega.com.br</a>
+        </div>
+        <div class="ccard">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2"/></svg>
+          <h3>Segurança</h3>
+          <a href="mailto:security@lucromega.com.br">security@lucromega.com.br</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="fin">
+    <a class="brand" href="https://www.lucromega.com.br/">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 20h18" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M6 20V13M11 20V9M16 20V5" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      LUCRO MEGA
+    </a>
+    <span class="legal">Lucro Mega · CNPJ 56.303.312/0001-29</span>
+  </div>
+  <div class="flinks">
+    <a href="https://www.lucromega.com.br/politica-de-privacidade">Política de Privacidade</a>
+    <a href="https://www.lucromega.com.br/termos">Termos de Uso</a>
+    <a href="#conteudo">Ajuda</a>
+    <a href="https://app.lucromega.com.br">Entrar</a>
+  </div>
+  <p class="copy">© 2026 Lucro Mega. Todos os direitos reservados.</p>
+</footer>
+
+<button class="totop" id="totop" aria-label="Voltar ao topo">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+
+  var items = Array.prototype.slice.call(document.querySelectorAll(".faq"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".cat"));
+  var input = document.getElementById("q");
+  var empty = document.getElementById("empty");
+
+  /* acordeoes */
+  items.forEach(function (item) {
+    var btn = item.querySelector("button");
+    var panel = item.querySelector(".panel");
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.classList.toggle("open", !open);
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+
+  /* normalizacao sem acento */
+  function norm(s) {
+    return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  /* guarda o html original de cada item */
+  items.forEach(function (item) {
+    var btn = item.querySelector("button span");
+    var panel = item.querySelector(".panel");
+    item.dataset.qHtml = btn.innerHTML;
+    item.dataset.pHtml = panel.innerHTML;
+  });
+
+  function highlight(root, term) {
+    if (!term) return;
+    var safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var re = new RegExp(safe, "gi");
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (!re.test(node.nodeValue)) { re.lastIndex = 0; return; }
+      re.lastIndex = 0;
+      var frag = document.createDocumentFragment();
+      var last = 0, m;
+      while ((m = re.exec(node.nodeValue)) !== null) {
+        frag.appendChild(document.createTextNode(node.nodeValue.slice(last, m.index)));
+        var mark = document.createElement("mark");
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        last = m.index + m[0].length;
+      }
+      frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function reset() {
+    items.forEach(function (item) {
+      var btnSpan = item.querySelector("button span");
+      var panel = item.querySelector(".panel");
+      btnSpan.innerHTML = item.dataset.qHtml;
+      panel.innerHTML = item.dataset.pHtml;
+      item.style.display = "";
+      var btn = item.querySelector("button");
+      btn.setAttribute("aria-expanded", "false");
+      panel.classList.remove("open");
+    });
+    sections.forEach(function (s) { s.style.display = ""; });
+    empty.classList.remove("show");
+  }
+
+  function search(raw) {
+    var term = norm(raw).trim();
+    if (!term) { reset(); return; }
+
+    reset();
+    var total = 0;
+
+    sections.forEach(function (section) {
+      var localHits = 0;
+      var localItems = Array.prototype.slice.call(section.querySelectorAll(".faq"));
+      localItems.forEach(function (item) {
+        var text = norm(item.dataset.qHtml + " " + item.dataset.pHtml);
+        if (text.indexOf(term) !== -1) {
+          localHits++;
+          total++;
+          item.style.display = "";
+          var btn = item.querySelector("button");
+          var panel = item.querySelector(".panel");
+          btn.setAttribute("aria-expanded", "true");
+          panel.classList.add("open");
+          highlight(item.querySelector("button span"), raw.trim());
+          highlight(panel, raw.trim());
+        } else {
+          item.style.display = "none";
+        }
+      });
+      section.style.display = localHits ? "" : "none";
+    });
+
+    empty.classList.toggle("show", total === 0);
+  }
+
+  input.addEventListener("input", function () { search(input.value); });
+
+  /* contadores do sumario */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#toc-list a"));
+  tocLinks.forEach(function (link) {
+    var target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    var n = target.querySelectorAll(".faq").length;
+    var badge = link.querySelector(".n");
+    if (badge) badge.textContent = n;
+  });
+
+  /* destaque da categoria ativa */
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (l) {
+          l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-90px 0px -65% 0px", threshold: 0 });
+    sections.forEach(function (s) { obs.observe(s); });
+  }
+
+  /* voltar ao topo */
+  var totop = document.getElementById("totop");
+  window.addEventListener("scroll", function () {
+    totop.classList.toggle("show", window.scrollY > 600);
+  }, { passive: true });
+  totop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
